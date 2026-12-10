@@ -14,7 +14,7 @@ A minimalist dark theme design featuring precise key diagrams (B/M/B+M), port co
 ## 🚀 How to Run
 Simply download the `index.html` file and open it in any modern browser (Chrome, Safari, Edge, Firefox). 
 
-Or view it live via GitHub Pages: **[Insert your link here]**
+Or view it live via GitHub Pages: **https://arerok73.github.io/Interfaces-Form-Factors-M.2-NGFF-SATA-NVMe-USB/**
 
 ---
 *Under strict supervision by terrajeter* 🔥
