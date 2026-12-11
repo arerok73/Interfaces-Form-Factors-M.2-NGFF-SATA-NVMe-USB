@@ -19,8 +19,6 @@
         --accent-orange: #ff9100;
         --accent-red: #ff3d00;
         --pin-color: #fbbf24;
-        --plate-bg: #111624;
-        --plate-inner: #1e2538;
     }
 
     /* Base Settings */
@@ -38,7 +36,7 @@
         min-height: 100vh;
     }
 
-    .container { max-width: 1150px; margin: 0 auto; }
+    .container { max-width: 1200px; margin: 0 auto; }
 
     /* Header */
     header {
@@ -84,8 +82,8 @@
     .section-intro { color: var(--text-muted); margin-bottom: 30px; font-size: 1.1rem; }
     .section-intro strong { color: var(--text-main); }
 
-    /* Grids */
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 30px; }
+    /* Grids (FOR 3 CARDS IN A ROW) */
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
     .usb-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px; }
 
     /* Universal Card */
@@ -94,11 +92,13 @@
         backdrop-filter: blur(12px);
         -webkit-backdrop-filter: blur(12px);
         border: 1px solid var(--border-glow);
-        border-radius: 20px;
-        padding: 30px;
+        border-radius: 16px;
+        padding: 20px;
         transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
         position: relative;
         overflow: hidden;
+        display: flex;
+        flex-direction: column;
     }
     .card::before {
         content: '';
@@ -109,19 +109,19 @@
     }
     .card:hover {
         background: var(--bg-card-hover);
-        transform: translateY(-8px);
+        transform: translateY(-5px);
         border-color: rgba(0, 242, 254, 0.4);
-        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6), 0 0 20px rgba(0, 242, 254, 0.1);
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.6), 0 0 15px rgba(0, 242, 254, 0.1);
     }
 
-    .card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px; }
-    .card-title { font-size: 1.6rem; font-weight: 800; margin: 0; color: #fff; }
+    .card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; }
+    .card-title { font-size: 1.3rem; font-weight: 800; margin: 0; color: #fff; }
 
     /* Badges */
     .badge {
-        padding: 6px 14px;
+        padding: 4px 10px;
         border-radius: 30px;
-        font-size: 0.75rem;
+        font-size: 0.65rem;
         font-weight: 800;
         text-transform: uppercase;
         letter-spacing: 1px;
@@ -130,86 +130,40 @@
     .badge-nvme { background: rgba(0, 242, 254, 0.15); color: var(--accent-cyan); border: 1px solid var(--accent-cyan); box-shadow: 0 0 10px rgba(0,242,254,0.2); }
     .badge-univ { background: rgba(176, 102, 254, 0.15); color: var(--accent-purple); border: 1px solid var(--accent-purple); box-shadow: 0 0 10px rgba(176,102,254,0.2); }
 
+    /* SVG Container */
+    .svg-container {
+        background: radial-gradient(circle at 50% 50%, #102142 0%, #091226 65%, #060c1a 100%);
+        border: 1px solid rgba(56, 189, 248, 0.25);
+        border-radius: 10px;
+        padding: 10px;
+        margin-bottom: 15px;
+        display: flex;
+        justify-content: center;
+        box-shadow: inset 0 0 20px rgba(0,0,0,0.5);
+    }
+
+    svg {
+        width: 100%;
+        height: auto;
+        display: block;
+    }
+
     /* Speeds */
-    .speed { font-size: 2rem; font-weight: 900; margin: 20px 0; letter-spacing: -0.5px; }
+    .speed { font-size: 1.5rem; font-weight: 900; margin: 0 0 10px 0; letter-spacing: -0.5px; }
     .speed-sata { color: var(--accent-orange); text-shadow: 0 0 15px rgba(255,145,0,0.3); }
     .speed-nvme { color: var(--accent-cyan); text-shadow: 0 0 15px rgba(0,242,254,0.3); }
     .speed-univ { color: var(--accent-purple); text-shadow: 0 0 15px rgba(176,102,254,0.3); }
 
     /* Specs */
-    .specs { list-style: none; padding: 0; margin: 20px 0 0 0; }
+    .specs { list-style: none; padding: 0; margin: 0; flex-grow: 1; }
     .specs li {
-        padding: 12px 0;
+        padding: 8px 0;
         border-bottom: 1px dashed rgba(255,255,255,0.08);
         color: var(--text-muted);
-        font-size: 0.95rem;
+        font-size: 0.85rem;
     }
     .specs li:last-child { border-bottom: none; }
     .specs li strong { color: var(--text-main); font-weight: 600; }
-
-    /* --- M.2 VISUALIZATION --- */
-    .m2-visual-container {
-        background: var(--plate-bg);
-        border-radius: 16px;
-        padding: 25px;
-        margin-bottom: 25px;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        box-shadow: inset 0 4px 10px rgba(0,0,0,0.5);
-    }
-
-    .m2-label {
-        color: var(--text-muted);
-        font-size: 0.85rem;
-        margin-bottom: 15px;
-        background: rgba(0,0,0,0.2);
-        padding: 4px 12px;
-        border-radius: 20px;
-    }
-
-    .m2-slot-housing {
-        width: 100%;
-        max-width: 280px;
-        height: 50px;
-        background-color: #0b0f19;
-        border: 2px solid #1a2233;
-        border-radius: 6px;
-        display: flex;
-        align-items: flex-end;
-        justify-content: flex-start;
-        overflow: hidden;
-        box-shadow: inset 0 8px 15px rgba(0,0,0,0.8);
-        position: relative;
-    }
-
-    .m2-pins-row {
-        display: flex;
-        width: 100%;
-        height: 12px;
-    }
-
-    .m2-pin {
-        background: linear-gradient(180deg, #fcd34d 0%, #fbbf24 100%);
-        height: 100%;
-        box-shadow: 0 -2px 5px rgba(251, 191, 36, 0.3);
-    }
-
-    .m2-gap {
-        background-color: transparent;
-    }
-
-    .m2-pin-labels {
-        display: flex;
-        width: 100%;
-        max-width: 280px;
-        margin-top: 10px;
-        font-family: 'Courier New', Courier, monospace;
-        font-size: 0.8rem;
-        color: #6b7280;
-        font-weight: 600;
-    }
-    .m2-pin-labels span { text-align: center; }
 
     /* --- INFO BOXES --- */
     .info-box, .warning, .pro-tip, .orientation-hint {
@@ -410,6 +364,19 @@
         border-top: 1px solid var(--border-glow);
     }
     footer p { margin: 5px 0; }
+    
+    .red-gradient-text {
+        font-weight: 800;
+        background: linear-gradient(90deg, #ff3d00, #ff0033, #ff3d00);
+        background-size: 200% auto;
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        animation: redGradient 3s linear infinite;
+        text-transform: lowercase;
+    }
+    @keyframes redGradient { 
+        to { background-position: 200% center; } 
+    }
 </style>
 </head>
 <body>
@@ -444,7 +411,7 @@
         <div class="orientation-hint">
             <div class="icon">👁️</div>
             <p>
-                <strong>How to look at the diagrams below:</strong> The mounting screw is <strong>opposite the connector</strong> (perpendicular to it). We are looking at the connector <strong>"from the perspective" of this screw</strong> — meaning the screw is behind us, and the connector is in front. The notch position is determined in this orientation.
+                <strong>How to view the diagrams below:</strong> all drives are shown as you would hold them in your hands — <strong>top view</strong> (sticker side). The mounting screw is on the <strong>left</strong>, and the connector with pins is on the <strong>right</strong>. It is in this orientation that all notches are determined.
             </p>
         </div>
 
@@ -456,25 +423,62 @@
                     <span class="badge badge-sata">SATA / PCIe x2</span>
                 </div>
                 
-                <div class="m2-visual-container">
-                    <div class="m2-label">Notch to the right of the pin</div>
-                    
-                    <div class="m2-slot-housing">
-                        <div class="m2-pins-row">
-                            <!-- Large pin section (69 pins) -->
-                            <div class="m2-pin" style="width: 78%;"></div>
-                            <!-- Notch (Gap) -->
-                            <div class="m2-gap" style="width: 8%;"></div>
-                            <!-- Small pin section (6 pins) -->
-                            <div class="m2-pin" style="width: 14%;"></div>
-                        </div>
-                    </div>
+                <div class="svg-container">
+                    <svg viewBox="0 0 720 200" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="pcbBlueB" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#172a4f"/><stop offset="50%" stop-color="#0d1933"/><stop offset="100%" stop-color="#070f21"/>
+                            </linearGradient>
+                            <pattern id="tracesB" width="36" height="36" patternUnits="userSpaceOnUse">
+                                <path d="M0 12 H14 L22 20 H36 M0 28 H10 L18 20" stroke="#254175" stroke-width="0.9" fill="none" opacity="0.55"/>
+                                <circle cx="14" cy="12" r="1.2" fill="#3b63ad" opacity="0.6"/>
+                                <circle cx="22" cy="20" r="1.2" fill="#3b63ad" opacity="0.6"/>
+                            </pattern>
+                            <linearGradient id="labelGradB" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#1e3a8a"/><stop offset="55%" stop-color="#13255c"/><stop offset="100%" stop-color="#0b173d"/>
+                            </linearGradient>
+                            <linearGradient id="goldGradB" x1="0%" y1="0%" x2="100%" y2="0%">
+                                <stop offset="0%" stop-color="#b45309"/><stop offset="40%" stop-color="#fbbf24"/><stop offset="75%" stop-color="#f59e0b"/><stop offset="100%" stop-color="#92400e"/>
+                            </linearGradient>
+                            <filter id="boardShadowB" x="-10%" y="-15%" width="120%" height="135%">
+                                <feDropShadow dx="0" dy="12" stdDeviation="10" flood-color="#020617" flood-opacity="0.8"/>
+                            </filter>
+                        </defs>
 
-                    <div class="m2-pin-labels">
-                        <span style="width: 78%;">69 pins</span>
-                        <span style="width: 8%;"></span>
-                        <span style="width: 14%;">6</span>
-                    </div>
+                        <g filter="url(#boardShadowB)" transform="translate(55, 26)">
+                            <!-- Contour with B Key notch (top) -->
+                            <path d="M 0,0 L 485,0 L 485,20 L 510,20 L 510,42 L 485,42 L 485,148 L 0,148 L 0,88 A 14,14 0 0,0 0,60 Z" fill="url(#pcbBlueB)" stroke="#38bdf8" stroke-width="1.3" stroke-opacity="0.5"/>
+                            <rect x="18" y="4" width="462" height="140" fill="url(#tracesB)"/>
+                            <path d="M 0,56 A 18,18 0 0,1 0,92" fill="none" stroke="url(#goldGradB)" stroke-width="4.5"/>
+                            
+                            <g transform="translate(30, 14)">
+                                <rect x="0" y="0" width="265" height="120" rx="6" fill="url(#labelGradB)" stroke="#38bdf8" stroke-width="1.2" stroke-opacity="0.65"/>
+                                <rect x="0" y="14" width="6" height="92" rx="2" fill="#38bdf8"/>
+                                <text x="136" y="69" text-anchor="middle" fill="#ffffff" font-size="26" font-weight="800" letter-spacing="2.5">SSD LABEL</text>
+                            </g>
+
+                            <!-- Top section (6 pins) -->
+                            <g transform="translate(486, 9)" fill="url(#goldGradB)">
+                                <rect x="0" y="0" width="22" height="2.4" rx="0.8"/><rect x="0" y="4.5" width="22" height="2.4" rx="0.8"/><rect x="0" y="9" width="22" height="2.4" rx="0.8"/><rect x="0" y="13.5" width="22" height="2.4" rx="0.8"/><rect x="0" y="18" width="22" height="2.4" rx="0.8"/><rect x="0" y="22.5" width="22" height="2.4" rx="0.8"/>
+                            </g>
+                            <!-- Bottom section (69 pins) -->
+                            <g transform="translate(486, 46)" fill="url(#goldGradB)">
+                                <rect x="0" y="0" width="22" height="2.4" rx="0.8"/><rect x="0" y="4.5" width="22" height="2.4" rx="0.8"/><rect x="0" y="9" width="22" height="2.4" rx="0.8"/><rect x="0" y="13.5" width="22" height="2.4" rx="0.8"/><rect x="0" y="18" width="22" height="2.4" rx="0.8"/><rect x="0" y="22.5" width="22" height="2.4" rx="0.8"/><rect x="0" y="27" width="22" height="2.4" rx="0.8"/><rect x="0" y="31.5" width="22" height="2.4" rx="0.8"/><rect x="0" y="36" width="22" height="2.4" rx="0.8"/><rect x="0" y="40.5" width="22" height="2.4" rx="0.8"/><rect x="0" y="45" width="22" height="2.4" rx="0.8"/><rect x="0" y="49.5" width="22" height="2.4" rx="0.8"/><rect x="0" y="54" width="22" height="2.4" rx="0.8"/><rect x="0" y="58.5" width="22" height="2.4" rx="0.8"/><rect x="0" y="63" width="22" height="2.4" rx="0.8"/><rect x="0" y="67.5" width="22" height="2.4" rx="0.8"/><rect x="0" y="72" width="22" height="2.4" rx="0.8"/><rect x="0" y="76.5" width="22" height="2.4" rx="0.8"/><rect x="0" y="81" width="22" height="2.4" rx="0.8"/><rect x="0" y="85.5" width="22" height="2.4" rx="0.8"/><rect x="0" y="90" width="22" height="2.4" rx="0.8"/><rect x="0" y="94.5" width="22" height="2.4" rx="0.8"/><rect x="0" y="99" width="22" height="2.4" rx="0.8"/>
+                            </g>
+                        </g>
+
+                        <!-- Enlarged callout font (18px) -->
+                        <g transform="translate(575, 34)">
+                            <path d="M 0,0 L 8,0 L 8,22 L 0,22" fill="none" stroke="#fbbf24" stroke-width="1.5"/>
+                            <line x1="8" y1="11" x2="18" y2="11" stroke="#fbbf24" stroke-width="1.5"/>
+                            <text x="24" y="16.5" fill="#fbbf24" font-size="18" font-weight="700">6 pins</text>
+                        </g>
+                        <g transform="translate(575, 75)">
+                            <path d="M 0,0 L 8,0 L 8,95 L 0,95" fill="none" stroke="#fbbf24" stroke-width="1.5"/>
+                            <line x1="8" y1="47.5" x2="18" y2="47.5" stroke="#fbbf24" stroke-width="1.5"/>
+                            <text x="24" y="54" fill="#fbbf24" font-size="18" font-weight="700">69 pins</text>
+                        </g>
+                    </svg>
                 </div>
 
                 <div class="speed speed-sata">up to ~600 MB/s</div>
@@ -491,32 +495,71 @@
                     <h3 class="card-title">B+M Key</h3>
                     <span class="badge badge-univ">Universal</span>
                 </div>
+                
+                <div class="svg-container">
+                    <svg viewBox="0 0 720 200" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="pcbBlueBM" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#172a4f"/><stop offset="50%" stop-color="#0d1933"/><stop offset="100%" stop-color="#070f21"/>
+                            </linearGradient>
+                            <pattern id="tracesBM" width="36" height="36" patternUnits="userSpaceOnUse">
+                                <path d="M0 12 H14 L22 20 H36 M0 28 H10 L18 20" stroke="#254175" stroke-width="0.9" fill="none" opacity="0.55"/>
+                                <circle cx="14" cy="12" r="1.2" fill="#3b63ad" opacity="0.6"/>
+                                <circle cx="22" cy="20" r="1.2" fill="#3b63ad" opacity="0.6"/>
+                            </pattern>
+                            <linearGradient id="labelGradBM" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#1e3a8a"/><stop offset="55%" stop-color="#13255c"/><stop offset="100%" stop-color="#0b173d"/>
+                            </linearGradient>
+                            <linearGradient id="goldGradBM" x1="0%" y1="0%" x2="100%" y2="0%">
+                                <stop offset="0%" stop-color="#b45309"/><stop offset="40%" stop-color="#fbbf24"/><stop offset="75%" stop-color="#f59e0b"/><stop offset="100%" stop-color="#92400e"/>
+                            </linearGradient>
+                            <filter id="boardShadowBM" x="-10%" y="-15%" width="120%" height="135%">
+                                <feDropShadow dx="0" dy="12" stdDeviation="10" flood-color="#020617" flood-opacity="0.8"/>
+                            </filter>
+                        </defs>
 
-                <div class="m2-visual-container">
-                    <div class="m2-label">Two notches (B and M)</div>
-                    
-                    <div class="m2-slot-housing">
-                        <div class="m2-pins-row">
-                            <!-- Small section (9 pins) -->
-                            <div class="m2-pin" style="width: 14%;"></div>
-                            <!-- M notch -->
-                            <div class="m2-gap" style="width: 8%;"></div>
+                        <g filter="url(#boardShadowBM)" transform="translate(55, 26)">
+                            <!-- Contour with B+M Key notches (top and bottom) -->
+                            <path d="M 0,0 L 485,0 L 485,20 L 510,20 L 510,42 L 485,42 L 485,106 L 510,106 L 510,128 L 485,128 L 485,148 L 0,148 L 0,88 A 14,14 0 0,0 0,60 Z" fill="url(#pcbBlueBM)" stroke="#38bdf8" stroke-width="1.3" stroke-opacity="0.5"/>
+                            <rect x="18" y="4" width="462" height="140" fill="url(#tracesBM)"/>
+                            <path d="M 0,56 A 18,18 0 0,1 0,92" fill="none" stroke="url(#goldGradBM)" stroke-width="4.5"/>
+                            
+                            <g transform="translate(30, 14)">
+                                <rect x="0" y="0" width="265" height="120" rx="6" fill="url(#labelGradBM)" stroke="#38bdf8" stroke-width="1.2" stroke-opacity="0.65"/>
+                                <rect x="0" y="14" width="6" height="92" rx="2" fill="#38bdf8"/>
+                                <text x="136" y="69" text-anchor="middle" fill="#ffffff" font-size="26" font-weight="800" letter-spacing="2.5">SSD LABEL</text>
+                            </g>
+
+                            <!-- Top section (9 pins) -->
+                            <g transform="translate(486, 9)" fill="url(#goldGradBM)">
+                                <rect x="0" y="0" width="22" height="2.4" rx="0.8"/><rect x="0" y="4.5" width="22" height="2.4" rx="0.8"/><rect x="0" y="9" width="22" height="2.4" rx="0.8"/><rect x="0" y="13.5" width="22" height="2.4" rx="0.8"/><rect x="0" y="18" width="22" height="2.4" rx="0.8"/><rect x="0" y="22.5" width="22" height="2.4" rx="0.8"/><rect x="0" y="27" width="22" height="2.4" rx="0.8"/><rect x="0" y="31.5" width="22" height="2.4" rx="0.8"/>
+                            </g>
                             <!-- Middle section (60 pins) -->
-                            <div class="m2-pin" style="width: 56%;"></div>
-                            <!-- B notch -->
-                            <div class="m2-gap" style="width: 8%;"></div>
-                            <!-- Small section (6 pins) -->
-                            <div class="m2-pin" style="width: 14%;"></div>
-                        </div>
-                    </div>
+                            <g transform="translate(486, 48)" fill="url(#goldGradBM)">
+                                <rect x="0" y="0" width="22" height="2.4" rx="0.8"/><rect x="0" y="4.5" width="22" height="2.4" rx="0.8"/><rect x="0" y="9" width="22" height="2.4" rx="0.8"/><rect x="0" y="13.5" width="22" height="2.4" rx="0.8"/><rect x="0" y="18" width="22" height="2.4" rx="0.8"/><rect x="0" y="22.5" width="22" height="2.4" rx="0.8"/><rect x="0" y="27" width="22" height="2.4" rx="0.8"/><rect x="0" y="31.5" width="22" height="2.4" rx="0.8"/><rect x="0" y="36" width="22" height="2.4" rx="0.8"/><rect x="0" y="40.5" width="22" height="2.4" rx="0.8"/><rect x="0" y="45" width="22" height="2.4" rx="0.8"/><rect x="0" y="49.5" width="22" height="2.4" rx="0.8"/><rect x="0" y="54" width="22" height="2.4" rx="0.8"/>
+                            </g>
+                            <!-- Bottom section (6 pins) -->
+                            <g transform="translate(486, 112)" fill="url(#goldGradBM)">
+                                <rect x="0" y="0" width="22" height="2.4" rx="0.8"/><rect x="0" y="4.5" width="22" height="2.4" rx="0.8"/><rect x="0" y="9" width="22" height="2.4" rx="0.8"/><rect x="0" y="13.5" width="22" height="2.4" rx="0.8"/><rect x="0" y="18" width="22" height="2.4" rx="0.8"/><rect x="0" y="22.5" width="22" height="2.4" rx="0.8"/>
+                            </g>
+                        </g>
 
-                    <div class="m2-pin-labels">
-                        <span style="width: 14%;">9</span>
-                        <span style="width: 8%;"></span>
-                        <span style="width: 56%;">60 pins</span>
-                        <span style="width: 8%;"></span>
-                        <span style="width: 14%;">6</span>
-                    </div>
+                        <g transform="translate(575, 34)">
+                            <path d="M 0,0 L 8,0 L 8,22 L 0,22" fill="none" stroke="#fbbf24" stroke-width="1.5"/>
+                            <line x1="8" y1="11" x2="18" y2="11" stroke="#fbbf24" stroke-width="1.5"/>
+                            <text x="24" y="16.5" fill="#fbbf24" font-size="18" font-weight="700">9 pins</text>
+                        </g>
+                        <g transform="translate(575, 75)">
+                            <path d="M 0,0 L 8,0 L 8,50 L 0,50" fill="none" stroke="#fbbf24" stroke-width="1.5"/>
+                            <line x1="8" y1="25" x2="18" y2="25" stroke="#fbbf24" stroke-width="1.5"/>
+                            <text x="24" y="31" fill="#fbbf24" font-size="18" font-weight="700">60 pins</text>
+                        </g>
+                        <g transform="translate(575, 146)">
+                            <path d="M 0,0 L 8,0 L 8,18 L 0,18" fill="none" stroke="#fbbf24" stroke-width="1.5"/>
+                            <line x1="8" y1="9" x2="18" y2="9" stroke="#fbbf24" stroke-width="1.5"/>
+                            <text x="24" y="14.5" fill="#fbbf24" font-size="18" font-weight="700">6 pins</text>
+                        </g>
+                    </svg>
                 </div>
 
                 <div class="speed speed-univ">up to ~1000 MB/s</div>
@@ -533,26 +576,62 @@
                     <h3 class="card-title">M Key</h3>
                     <span class="badge badge-nvme">NVMe (PCIe x4)</span>
                 </div>
+                
+                <div class="svg-container">
+                    <svg viewBox="0 0 720 200" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="pcbBlueM" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#172a4f"/><stop offset="50%" stop-color="#0d1933"/><stop offset="100%" stop-color="#070f21"/>
+                            </linearGradient>
+                            <pattern id="tracesM" width="36" height="36" patternUnits="userSpaceOnUse">
+                                <path d="M0 12 H14 L22 20 H36 M0 28 H10 L18 20" stroke="#254175" stroke-width="0.9" fill="none" opacity="0.55"/>
+                                <circle cx="14" cy="12" r="1.2" fill="#3b63ad" opacity="0.6"/>
+                                <circle cx="22" cy="20" r="1.2" fill="#3b63ad" opacity="0.6"/>
+                            </pattern>
+                            <linearGradient id="labelGradM" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#1e3a8a"/><stop offset="55%" stop-color="#13255c"/><stop offset="100%" stop-color="#0b173d"/>
+                            </linearGradient>
+                            <linearGradient id="goldGradM" x1="0%" y1="0%" x2="100%" y2="0%">
+                                <stop offset="0%" stop-color="#b45309"/><stop offset="40%" stop-color="#fbbf24"/><stop offset="75%" stop-color="#f59e0b"/><stop offset="100%" stop-color="#92400e"/>
+                            </linearGradient>
+                            <filter id="boardShadowM" x="-10%" y="-15%" width="120%" height="135%">
+                                <feDropShadow dx="0" dy="12" stdDeviation="10" flood-color="#020617" flood-opacity="0.8"/>
+                            </filter>
+                        </defs>
 
-                <div class="m2-visual-container">
-                    <div class="m2-label">Notch to the left of the pin</div>
-                    
-                    <div class="m2-slot-housing">
-                        <div class="m2-pins-row">
-                            <!-- Small section (5 pins) -->
-                            <div class="m2-pin" style="width: 12%;"></div>
-                            <!-- M notch -->
-                            <div class="m2-gap" style="width: 8%;"></div>
-                            <!-- Large section (66 pins) -->
-                            <div class="m2-pin" style="width: 80%;"></div>
-                        </div>
-                    </div>
+                        <g filter="url(#boardShadowM)" transform="translate(55, 26)">
+                            <!-- Contour with M Key notch (bottom) -->
+                            <path d="M 0,0 L 485,0 L 485,106 L 510,106 L 510,128 L 485,128 L 485,148 L 0,148 L 0,88 A 14,14 0 0,0 0,60 Z" fill="url(#pcbBlueM)" stroke="#38bdf8" stroke-width="1.3" stroke-opacity="0.5"/>
+                            <rect x="18" y="4" width="462" height="140" fill="url(#tracesM)"/>
+                            <path d="M 0,56 A 18,18 0 0,1 0,92" fill="none" stroke="url(#goldGradM)" stroke-width="4.5"/>
+                            
+                            <g transform="translate(30, 14)">
+                                <rect x="0" y="0" width="265" height="120" rx="6" fill="url(#labelGradM)" stroke="#38bdf8" stroke-width="1.2" stroke-opacity="0.65"/>
+                                <rect x="0" y="14" width="6" height="92" rx="2" fill="#38bdf8"/>
+                                <text x="136" y="69" text-anchor="middle" fill="#ffffff" font-size="26" font-weight="800" letter-spacing="2.5">SSD LABEL</text>
+                            </g>
 
-                    <div class="m2-pin-labels">
-                        <span style="width: 12%;">5</span>
-                        <span style="width: 8%;"></span>
-                        <span style="width: 80%;">66 pins</span>
-                    </div>
+                            <!-- Top section (66 pins) -->
+                            <g transform="translate(486, 9)" fill="url(#goldGradM)">
+                                <rect x="0" y="0" width="22" height="2.4" rx="0.8"/><rect x="0" y="4.5" width="22" height="2.4" rx="0.8"/><rect x="0" y="9" width="22" height="2.4" rx="0.8"/><rect x="0" y="13.5" width="22" height="2.4" rx="0.8"/><rect x="0" y="18" width="22" height="2.4" rx="0.8"/><rect x="0" y="22.5" width="22" height="2.4" rx="0.8"/><rect x="0" y="27" width="22" height="2.4" rx="0.8"/><rect x="0" y="31.5" width="22" height="2.4" rx="0.8"/><rect x="0" y="36" width="22" height="2.4" rx="0.8"/><rect x="0" y="40.5" width="22" height="2.4" rx="0.8"/><rect x="0" y="45" width="22" height="2.4" rx="0.8"/><rect x="0" y="49.5" width="22" height="2.4" rx="0.8"/><rect x="0" y="54" width="22" height="2.4" rx="0.8"/><rect x="0" y="58.5" width="22" height="2.4" rx="0.8"/><rect x="0" y="63" width="22" height="2.4" rx="0.8"/><rect x="0" y="67.5" width="22" height="2.4" rx="0.8"/><rect x="0" y="72" width="22" height="2.4" rx="0.8"/><rect x="0" y="76.5" width="22" height="2.4" rx="0.8"/><rect x="0" y="81" width="22" height="2.4" rx="0.8"/><rect x="0" y="85.5" width="22" height="2.4" rx="0.8"/><rect x="0" y="90" width="22" height="2.4" rx="0.8"/><rect x="0" y="94.5" width="22" height="2.4" rx="0.8"/>
+                            </g>
+                            <!-- Bottom section (5 pins) -->
+                            <g transform="translate(486, 122)" fill="url(#goldGradM)">
+                                <rect x="0" y="0" width="22" height="2.2" rx="0.8"/><rect x="0" y="4.1" width="22" height="2.2" rx="0.8"/><rect x="0" y="8.2" width="22" height="2.2" rx="0.8"/><rect x="0" y="12.3" width="22" height="2.2" rx="0.8"/><rect x="0" y="16.4" width="22" height="2.2" rx="0.8"/>
+                            </g>
+                        </g>
+
+                        <g transform="translate(575, 34)">
+                            <path d="M 0,0 L 8,0 L 8,98 L 0,98" fill="none" stroke="#fbbf24" stroke-width="1.5"/>
+                            <line x1="8" y1="49" x2="18" y2="49" stroke="#fbbf24" stroke-width="1.5"/>
+                            <text x="24" y="55" fill="#fbbf24" font-size="18" font-weight="700">66 pins</text>
+                        </g>
+                        <g transform="translate(575, 146)">
+                            <path d="M 0,0 L 8,0 L 8,21 L 0,21" fill="none" stroke="#fbbf24" stroke-width="1.5"/>
+                            <line x1="8" y1="10.5" x2="18" y2="10.5" stroke="#fbbf24" stroke-width="1.5"/>
+                            <text x="24" y="16.5" fill="#fbbf24" font-size="18" font-weight="700">5 pins</text>
+                        </g>
+                    </svg>
                 </div>
 
                 <div class="speed speed-nvme">3500 - 7500+ MB/s</div>
@@ -565,7 +644,7 @@
         </div>
 
         <!-- M.2 Physical Sizes -->
-        <div class="card" style="margin-top: 40px;">
+        <div class="card" style="margin-top: 30px;">
             <h3 style="margin-top:0; color: #fff;">📏 M.2 Physical Sizes (Form Factor)</h3>
             <p style="color: var(--text-muted); margin-bottom: 20px;">The first number is width (always 22 mm), the second is length in mm.</p>
             
@@ -703,15 +782,15 @@
             <ul class="step-list">
                 <li class="step-item">
                     <h4>Step 0: Correct Orientation 👁️</h4>
-                    <p>Rotate the board so that the <strong>mounting screw hole is facing you</strong> (perpendicular to the connector). You are looking at the connector "from the perspective" of the screw. Only in this orientation can you correctly identify "left" and "right" notches.</p>
+                    <p>Hold the drive so that the <strong>screw hole is on the left</strong> and the sticker is facing you (top view). The connector with pins will be on the <strong>right</strong>.</p>
                 </li>
 
                 <li class="step-item">
-                    <h4>Step 1: Look at the notch (key) in the slot</h4>
-                    <p>There is a plastic divider (key) in the slot. Visually count the pin sections:</p>
-                    <p>🔹 <strong>Small section of 5 pins on the LEFT, large on the right</strong> — this is <strong>M Key</strong> (NVMe PCIe x4, fast).</p>
-                    <p>🔹 <strong>Large section on the left, small section of 6 pins on the RIGHT</strong> — this is <strong>B Key</strong> (SATA / PCIe x2, slow).</p>
-                    <p>🔹 <strong>Three sections: small — large — small</strong> — this is the universal <strong>B+M Key</strong>.</p>
+                    <h4>Step 1: Look at the notch (key) in the connector</h4>
+                    <p>Visually count the pin sections (golden strips) starting from the top:</p>
+                    <p>🔹 <strong>Large on top (66), small on bottom (5)</strong> — this is <strong>M Key</strong> (NVMe PCIe x4).</p>
+                    <p>🔹 <strong>Small on top (6), large on bottom (69)</strong> — this is <strong>B Key</strong> (SATA / PCIe x2).</p>
+                    <p>🔹 <strong>Three sections: small (9) — large (60) — small (6)</strong> — this is the universal <strong>B+M Key</strong>.</p>
                 </li>
 
                 <li class="step-item">
@@ -822,26 +901,12 @@
     <footer>
         <p>🐾 Cheat sheet created for quick access to information. Bookmark it!</p>
         <p style="font-size: 0.85rem; margin-top: 15px; color: #4b5563;">Updated: December 2026 | Design & Layout: KItIK AI</p>
-        
-        <!-- Новый блок со строгим контролем и градиентом -->
         <p style="font-size: 0.9rem; margin-top: 10px; color: var(--text-muted); letter-spacing: 1px;">
             Under strict supervision 
             <span class="red-gradient-text">by terrajeter</span>
         </p>
     </footer>
+</div>
 
-    <!-- Добавляем стили для красного градиента прямо перед закрывающим тегом body -->
-    <style>
-        .red-gradient-text {
-            font-weight: 800;
-            background: linear-gradient(90deg, #ff3d00, #ff0033, #ff3d00);
-            background-size: 200% auto;
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            animation: redGradient 3s linear infinite;
-            text-transform: lowercase; /* Чтобы 'by' было с маленькой буквы, как ты просил */
-        }
-        @keyframes redGradient { 
-            to { background-position: 200% center; } 
-        }
-    </style>
+</body>
+</html>
